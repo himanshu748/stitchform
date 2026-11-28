@@ -213,6 +213,57 @@ test("uploaded sample runs local English/Hindi OCR without third-party requests"
   expect(foreign).toEqual([]);
 });
 
+test("cancelling in-flight OCR lets a second upload finish without reloading", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.addInitScript(() => {
+    const postMessage = Worker.prototype.postMessage;
+    let firstRecognition = true;
+    Worker.prototype.postMessage = function (
+      this: Worker,
+      message: { action?: string },
+      options?: StructuredSerializeOptions | Transferable[],
+    ) {
+      if (message.action === "recognize" && firstRecognition) {
+        firstRecognition = false;
+        // Keep the first recognition in flight while the user clicks Cancel.
+        this.addEventListener(
+          "message",
+          (event) => {
+            if (event.data.action === "recognize")
+              event.stopImmediatePropagation();
+          },
+          { capture: true },
+        );
+        document.documentElement.dataset.firstRecognitionStarted = "true";
+      }
+      Reflect.apply(postMessage, this, [message, options]);
+    };
+  });
+
+  await page.goto("/app/");
+  const upload = page.locator("main input[type=file]");
+  await upload.setInputFiles("public/samples/sample-lantern-hill-admission.png");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-first-recognition-started",
+    "true",
+    { timeout: 30_000 },
+  );
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Reading the paper" }),
+  ).toBeHidden();
+
+  await upload.setInputFiles("public/samples/sample-moonfield-scholarship.png");
+  await expect(
+    page.getByRole("heading", {
+      name: "Moonfield Merit Scholarship Trust (fictional)",
+    }),
+  ).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".patch")).toHaveCount(7);
+});
+
 test("a custom form advances on the first click after correcting fields and typing answers", async ({
   page,
 }) => {
