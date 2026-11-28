@@ -670,10 +670,9 @@ function checkView(panel: HTMLElement) {
   const f = current();
   if (f) {
     const name = fieldInput(text("fieldLabel"), f.label);
-    name.input.onchange = () => {
+    name.input.oninput = () => {
       f.label = name.input.value;
       recalculate();
-      render();
     };
     panel.append(name.wrap);
     const type = selectInput(
@@ -861,7 +860,8 @@ function answerView(panel: HTMLElement) {
     }
     valueControl.id = "answer-value";
     valueControl.setAttribute("aria-describedby", "answer-issues");
-    valueControl.onchange = () => {
+    // Show validation before a pointer press, so blur cannot move the next button.
+    valueControl.oninput = () => {
       record(valueControl!.value);
       updateIssues();
     };
