@@ -14,6 +14,16 @@ In a signed-out Chromium check of the hosted app at 390px and 1440px, a custom u
 
 The landing page compares a fictional scholarship form photo with an actual Stitchform PDF export. Open the scholarship sample directly, or use the form picker to upload an image or choose another practice form. The editor keeps the original page alongside the active task. [Landing and workspace verification](reports/ui-revamp.md)
 
+## Tested on a paper form photograph
+
+In signed-out desktop Chromium, we uploaded a photograph of a blank Marathi workshop registration form to the hosted app. The bundled OCR engine loaded and suggested zero fields on this photo. We manually drew boxes for first name, family name and mobile number, entered fictional answers, reviewed them and verified all three values in the exported one-page PDF. This run used a file upload and did not test physical camera capture or live Modal or Ollama endpoints.
+
+![The photographed registration form with three manually added fields](reports/real-paper/manual-boxes.jpg)
+
+![The one-page PDF export with three fictional values on the photographed form](reports/real-paper/exported-pdf.jpg)
+
+The screenshots contain adaptations of [Registration form.jpg](https://commons.wikimedia.org/wiki/File:Registration_form.jpg) by Dhiruraghuvanshi, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adaptations are shared under the same license.
+
 ## Try it locally
 
 Node.js 22.12 or newer and npm. Verified in this continuation with Node 26.12.0 on macOS arm64.
