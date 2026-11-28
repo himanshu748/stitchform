@@ -8,6 +8,8 @@ Built for the [Kiroween 2026 hackathon](https://kiroween.devpost.com/) in the **
 
 The hosted sample opens without an account or API key.
 
+In a signed-out Chromium check of the hosted app at 390px and 1440px, a custom upload recognized all four labels on a separately drawn synthetic **Cedar Grove Workshop Registration** image (800 × 1050 pixels): full name, email address, phone number, and registration date. Both runs loaded the bundled OCR engine and English/Hindi language files from the app's origin, entered a fictional name and produced a one-page PDF. This case exercises the custom upload path. Review positions and labels on each new form.
+
 ![The Stitchform editor with a fictional college form beside the active date-of-birth field](output/playwright/workspace-answer.png)
 
 The landing page compares a fictional scholarship form photo with an actual Stitchform PDF export. Open the scholarship sample directly, or use the form picker to upload an image or choose another practice form. The editor keeps the original page alongside the active task. [Landing and workspace verification](reports/ui-revamp.md)
