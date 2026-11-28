@@ -4,9 +4,11 @@ Turn a paper form into a filled, printable PDF, one answer at a time. Stitchform
 
 Built for the [Kiroween 2026 hackathon](https://kiroween.devpost.com/) in the **Frankenstein** category. The browser demo is public. The sample journey uses fictional data.
 
-**[Try Stitchform](https://himanshu748.github.io/stitchform/)** · [Watch the 1:07 demo](https://youtu.be/LgJKqV3cvzQ) · [Judge instructions](docs/DEVPOST.md)
+**[Try Stitchform](https://himanshu748.github.io/stitchform/)** · [Watch the 1:07 demo](https://youtu.be/LgJKqV3cvzQ) · [Judge instructions](docs/DEVPOST.md) · [Submitted Kiroween entry](https://devpost.com/software/stitchform)
 
 The hosted sample opens without an account or API key.
+
+In a signed-out Chromium check of the hosted app at 390px and 1440px, a custom upload recognized all four labels on a separately drawn synthetic **Cedar Grove Workshop Registration** image (800 × 1050 pixels): full name, email address, phone number, and registration date. Both runs loaded the bundled OCR engine and English/Hindi language files from the app's origin, entered a fictional name and produced a one-page PDF. This case exercises the custom upload path. Review positions and labels on each new form.
 
 ![The Stitchform editor with a fictional college form beside the active date-of-birth field](output/playwright/workspace-answer.png)
 
@@ -86,7 +88,7 @@ On 19 November 2026, Chromium checks and rendered inspection covered the English
 
 Refer to the JSON for the recorded per-run timing; a subsequent run overwrites the report. These measurements are from macOS arm64, not a phone or usability study. [PBKDF2 benchmark](reports/pbkdf2-measurement.json): five Chromium runs on Apple M4, median **70.2 ms** for key derivation alone. The UI's displayed encryption time includes more work. A low-end phone was not available.
 
-Current limitations: no real camera/microphone or screen-reader session verified; no hosted app, live Modal/Ollama proof, physical crumpled-paper trial, or general-form accuracy claim. Keyboard/reflow checks are targeted checks, not a WCAG certification. Hindi PDF text is rasterised. Gemini is not offered because browser access/free-tier suitability was not confirmed for this implementation.
+Current limitations: no real camera/microphone or screen-reader session verified; no live Modal/Ollama proof, physical crumpled-paper trial, or general-form accuracy claim. Keyboard/reflow checks are targeted checks, not a WCAG certification. Hindi PDF text is rasterised. Gemini is not offered because browser access/free-tier suitability was not confirmed for this implementation.
 
 [Hindi rendering comparison](reports/hindi-rendering-comparison.md): six phrases were generated with both fontkit and the actual canvas renderer, then inspected after Poppler rendering on 19 November 2026. Both were readable in this check; the app retains the specified canvas path. The report includes the PDF/PNG, exact environment, reproduction command and limits.
 
@@ -109,9 +111,9 @@ Vite builds a static landing page at `/` and the client-side editor at `/app/`. 
 
 `/.kiro` is committed intentionally: twelve EARS specs with designs/tasks, four steering files, test-on-save/doc-sync/commit-guard hooks, a read-only `form-qa` custom agent and Context7 configuration. [KIRO_USAGE.md](KIRO_USAGE.md) records observed execution separately from configuration and manual replay. Earlier Kiro work includes a real hook/MCP smoke run and properties P1-P5; this continuation uses Codex after Kiro reported its monthly usage limit. Configured hooks did not automatically execute on Codex edits.
 
-Kiro IDE-only steering generation and Correctness tooling, the custom-agent review, and unobserved hook triggers remain checklist items. A read-only `form-qa` attempt with Kiro CLI 3.4.0 on 17 November fired SessionStart, then failed at the monthly request limit before a review ran. CI is configured but has not run on GitHub because nothing was pushed.
+Kiro IDE-only steering generation and Correctness tooling, the custom-agent review, and unobserved hook triggers remain checklist items. A read-only `form-qa` attempt with Kiro CLI 3.4.0 on 17 November fired SessionStart, then failed at the monthly request limit before a review ran. See [GitHub Actions](https://github.com/himanshu748/stitchform/actions) for CI and Pages build results.
 
-See [DEVPOST_STORY.md](DEVPOST_STORY.md), [VIDEO_SHOTLIST.md](VIDEO_SHOTLIST.md), [BLOG_DRAFT.md](BLOG_DRAFT.md), [SOCIAL_POST.md](SOCIAL_POST.md) and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for local submission materials. They are not published or submitted.
+See [DEVPOST_STORY.md](DEVPOST_STORY.md), [VIDEO_SHOTLIST.md](VIDEO_SHOTLIST.md), [BLOG_DRAFT.md](BLOG_DRAFT.md), [SOCIAL_POST.md](SOCIAL_POST.md) and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for local submission materials. The [submitted Devpost entry](https://devpost.com/software/stitchform) links the public demo and video. The blog and social materials are unpublished drafts.
 
 MIT licence: [LICENSE](LICENSE).
 
@@ -182,7 +184,7 @@ Optional server model and example (prepared only, not run):
 
 The Modal app pattern comes from Modal's published example and is credited in `modal/stitchform_llm.py`. Licences above are from the GitHub licence API and npm, checked 2026-11-15.
 
-Services and tools used while building (not shipped): Kiro, Codex (continuation after Kiro usage limit), Prettier 3.6.2 (MIT, formatting task-owned files), Context7 (documentation lookups), GitHub Actions (CI, runs only after the repository is pushed).
+Services and tools used while building (not shipped): Kiro, Codex (continuation after Kiro usage limit), Prettier 3.6.2 (MIT, formatting task-owned files), Context7 (documentation lookups), GitHub Actions (CI and GitHub Pages deployment).
 
 ## Optional LLM help: what it costs
 
@@ -196,10 +198,10 @@ LLM help is off by default and the app works fully without it. If you deploy the
 
 The app's no-LLM path needs no account, server or key. This file is prepared, not deployed or GPU-tested. Modal proxy-auth CORS preflight remains unverified; do not promise browser access until it is checked on the deployed origin. Gemini browser access and free-tier suitability are not confirmed for this implementation, so Gemini is left out.
 
-After explicit deployment approval, the owner can configure exact origins and run:
+The public GitHub Pages demo works without this endpoint. For an approved local endpoint test, use the origins below. To use it from another frontend, add the exact scheme, host, and port of that frontend, without its path.
 
 ```sh
-export STITCHFORM_ALLOWED_ORIGINS='["http://localhost:5173","http://localhost:4173","https://YOUR-APP.vercel.app"]'
+export STITCHFORM_ALLOWED_ORIGINS='["http://localhost:5173","http://localhost:4173"]'
 modal deploy modal/stitchform_llm.py
 ```
 
