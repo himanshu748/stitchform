@@ -213,6 +213,68 @@ test("uploaded sample runs local English/Hindi OCR without third-party requests"
   expect(foreign).toEqual([]);
 });
 
+test("a custom form advances on the first click after correcting fields and typing answers", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 800, height: 1050 });
+  await page.setContent(`
+    <style>
+      body { margin: 0; padding: 52px 64px; font: 31px DejaVu Sans, sans-serif; }
+      h1 { font-size: 38px; margin: 0 0 38px; }
+      div { margin-bottom: 54px; }
+      span { display: block; border-bottom: 2px solid black; width: 630px; height: 34px; }
+    </style>
+    <h1>Cedar Grove Workshop Registration</h1>
+    <div>Full Name:<span></span></div>
+    <div>Email Address:<span></span></div>
+    <div>Phone Number:<span></span></div>
+    <div>Registration Date:<span></span></div>
+  `);
+  const image = await page.screenshot();
+
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/app/");
+  await page.locator("main input[type=file]").setInputFiles({
+    name: "cedar-grove-registration.png",
+    mimeType: "image/png",
+    buffer: image,
+  });
+
+  const fieldLabel = page.getByLabel("Field label", { exact: true });
+  await expect(fieldLabel).toHaveValue("Full Name:", { timeout: 60_000 });
+  await fieldLabel.fill("Participant name");
+  await page
+    .getByRole("button", { name: "Continue to answers", exact: true })
+    .click();
+
+  for (const [label, answer] of [
+    ["Participant name", "Mira Cedar"],
+    ["Email Address:", "mira@example.com"],
+    ["Phone Number:", "4165550134"],
+    ["Registration Date:", "17 June 2026"],
+  ]) {
+    await page.getByLabel(label, { exact: true }).fill(answer);
+    await page.getByRole("button", { name: "Save answer and next" }).click();
+  }
+
+  await page.getByRole("button", { name: "Review answers", exact: true }).click();
+  const review = page.locator(".task-panel");
+  for (const answer of [
+    "Mira Cedar",
+    "mira@example.com",
+    "4165550134",
+    "17/06/2026",
+  ]) {
+    await expect(review).toContainText(answer);
+  }
+  await page.getByRole("button", { name: "Continue to print and save" }).click();
+  const saved = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Make and download PDF" }).click();
+  const pdf = await PDFDocument.load(await readFile(await (await saved).path()));
+  expect(pdf.getPageCount()).toBe(1);
+});
+
 test("Hindi values produce a PDF using the bundled font", async ({ page }) => {
   await page.goto("/app/");
   await page.getByRole("button", { name: "Try this sample" }).first().click();
