@@ -253,8 +253,10 @@ test("a custom form advances on the first click after correcting fields and typi
     ["Email Address:", "mira@example.com"],
     ["Phone Number:", "4165550134"],
     ["Registration Date:", "17 June 2026"],
-  ]) {
-    await page.getByLabel(label, { exact: true }).fill(answer);
+  ] as const) {
+    const field = page.getByLabel(label, { exact: true });
+    await expect(field).toBeVisible();
+    await field.fill(answer);
     await page.getByRole("button", { name: "Save answer and next" }).click();
   }
 
