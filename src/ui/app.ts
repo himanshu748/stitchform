@@ -584,7 +584,8 @@ function patchwork() {
         "",
         () => {
           s.current = i;
-          render();
+          if (s.step === "check") render();
+          else go("answer");
         },
         "patch",
       );
