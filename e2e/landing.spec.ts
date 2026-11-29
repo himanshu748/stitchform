@@ -51,3 +51,22 @@ test("a sample load failure leaves the form picker available", async ({ page }) 
   await page.getByRole("button", { name: "Try this sample" }).first().click();
   await expect(page.getByRole("heading", { name: /Lantern Hill College/ })).toBeVisible();
 });
+
+test("a paper field opens its answer from review and print", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Try the scholarship sample" }).first().click();
+  await page.getByRole("button", { name: "04 Review" }).click();
+
+  const dateBox = page.getByRole("button", { name: "Date of birth: Needs a fix" });
+  await dateBox.focus();
+  await dateBox.press("Enter");
+  const date = page.getByRole("textbox", { name: "Date of birth" });
+  await expect(date).toBeVisible();
+  await date.fill("5 March 2004");
+  await page.getByRole("button", { name: "Save answer and next" }).click();
+
+  await page.getByRole("button", { name: "05 Print and save" }).click();
+  await page.getByRole("button", { name: "Date of birth: Stitched" }).click();
+  await expect(date).toHaveValue("05/03/2004");
+  await expect(page.getByRole("button", { name: "03 Answer" })).toHaveAttribute("aria-current", "step");
+});
