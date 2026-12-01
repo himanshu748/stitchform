@@ -1,5 +1,5 @@
 import type { Answer, BBox, FieldType, FormField } from "../form-model";
-import { encodeLayoutFile, layoutPageKey, MAX_LAYOUT_BYTES, parseLayoutFile } from "../form-model/layout-file";
+import { encodeLayoutFile, FIELD_TEXT_LIMIT, layoutPageKey, MAX_LAYOUT_BYTES, parseLayoutFile } from "../form-model/layout-file";
 import { mapAnswers, toPromptedAnswers } from "../mapping";
 import { messageFor } from "../validation";
 import { SAMPLE_IDS, type SampleTemplate } from "../ocr/detect";
@@ -153,7 +153,7 @@ function fieldInput(title: string, value = "", type = "text") {
   wrap.append(el("span", title));
   const input = el("input");
   input.type = type;
-  input.maxLength = 4000;
+  input.maxLength = FIELD_TEXT_LIMIT;
   input.setAttribute("aria-label", title);
   input.value = value;
   wrap.append(input);

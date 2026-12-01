@@ -34,3 +34,13 @@ it("rejects malformed fields, duplicate IDs and boxes outside the page", async (
     expect(parseLayoutFile(JSON.stringify({ ...data, fields }), key, form)).toEqual({ ok: false, reason: "invalid" });
   }
 });
+
+it("round-trips labels and choices as long as the editor allows", async () => {
+  const source = { ...form, fields: [{ ...form.fields[0]!, label: "L".repeat(4_000), choices: ["C".repeat(4_000)] }] };
+  const key = await layoutPageKey(source);
+  const encoded = encodeLayoutFile(source, key);
+  expect(encoded).toBeDefined();
+  expect(parseLayoutFile(new TextDecoder().decode(encoded), key, source)).toMatchObject({
+    ok: true, fields: source.fields,
+  });
+});

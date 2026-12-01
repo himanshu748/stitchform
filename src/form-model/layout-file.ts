@@ -2,6 +2,7 @@ import type { BBox, FieldType, FormField, FormModel } from "./types";
 import { validateFormModel } from "./validate-model";
 
 export const MAX_LAYOUT_BYTES = 512_000;
+export const FIELD_TEXT_LIMIT = 4_000;
 const MAX_FIELDS = 200;
 const fieldTypes = new Set<string>(["text", "date", "number", "choice", "checkbox", "signature", "photo"]);
 const idPattern = /^[a-z0-9-]{1,128}$/;
@@ -10,7 +11,7 @@ type ObjectValue = Record<string, unknown>;
 const object = (value: unknown): ObjectValue | undefined =>
   value !== null && typeof value === "object" && !Array.isArray(value) ? value as ObjectValue : undefined;
 const label = (value: unknown): value is string =>
-  typeof value === "string" && value.length <= 300 && value.trim().length > 0;
+  typeof value === "string" && value.length <= FIELD_TEXT_LIMIT && value.trim().length > 0;
 
 function readField(value: unknown): FormField | undefined {
   const field = object(value);
@@ -26,7 +27,7 @@ function readField(value: unknown): FormField | undefined {
   const bbox: BBox = { x, y, w, h };
   const parsed: FormField = { id, label: name, type: type as FieldType, required, page, bbox };
   if (type === "choice") {
-    if (!Array.isArray(choices) || choices.length > 100 || !choices.every(label)) return;
+    if (!Array.isArray(choices) || !choices.every(label)) return;
     parsed.choices = choices;
   }
   if (type === "date" && (dateRole === "dob" || dateRole === "other")) parsed.dateRole = dateRole;
