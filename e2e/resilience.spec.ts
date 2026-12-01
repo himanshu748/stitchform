@@ -8,6 +8,17 @@ async function answerFirstField(page: import("@playwright/test").Page) {
     .click();
 }
 
+test("manual recovery shows the next step before any fields exist", async ({ page }) => {
+  await page.goto("/app/");
+  await page.getByRole("button", { name: "Start with a blank page" }).click();
+  await expect(page.getByRole("heading", { name: "Add the first field" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Continue to answers" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Add a field" }).click();
+  await page.getByLabel("Field label", { exact: true }).fill("Workshop name");
+  await page.getByRole("button", { name: "Continue to answers" }).click();
+  await expect(page.getByLabel("Workshop name", { exact: true })).toBeVisible();
+});
+
 test("voice needs consent and stops when moving to another field", async ({
   page,
 }) => {
@@ -130,7 +141,7 @@ test("an OCR preparation failure keeps the uploaded page for manual correction",
     .locator("main input[type=file]")
     .setInputFiles("public/samples/sample-hollowbrook-hostel.png");
   await expect(
-    page.getByRole("heading", { name: "Check detected fields" }),
+    page.getByRole("heading", { name: "Add the first field" }),
   ).toBeVisible();
   await expect(page.locator(".document > img")).toHaveCount(1);
   await expect(

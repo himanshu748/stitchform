@@ -663,11 +663,16 @@ function patchwork() {
   return paper;
 }
 function checkView(panel: HTMLElement) {
-  heading(panel, "checkTitle", "checkHint");
-  panel.append(
-    el("p", text("checkKeyboard"), "small"),
-    el("p", text("ocrNote"), "small"),
-  );
+  const hasFields = Boolean(s.form?.fields.length);
+  if (hasFields) {
+    heading(panel, "checkTitle", "checkHint");
+    panel.append(
+      el("p", text("checkKeyboard"), "small"),
+      el("p", text("ocrNote"), "small"),
+    );
+  } else {
+    heading(panel, "emptyFieldsTitle", "emptyFieldsHint");
+  }
   const f = current();
   if (f) {
     const name = fieldInput(text("fieldLabel"), f.label);
@@ -772,8 +777,10 @@ function checkView(panel: HTMLElement) {
         recalculate();
         render();
       },
-      "secondary",
+      hasFields ? "secondary" : "primary",
     ),
+  );
+  if (hasFields) panel.append(
     button(
       text("continue"),
       () => {
