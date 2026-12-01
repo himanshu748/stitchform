@@ -1,5 +1,17 @@
 import type { StringKey } from "./strings.en";
 export const hi: Record<StringKey, string> = {
+  transferTitle: "दूसरे फ़ॉर्म में उत्तर ले जाएँ",
+  transferTarget: "नया फ़ॉर्म",
+  transferHint: "दूसरा नमूना खोलने से पहले मिलते हुए उत्तर जाँचें। कोई जानकारी ब्राउज़र से बाहर नहीं जाती।",
+  transferPreview: "स्थानांतरण देखें",
+  transferReady: "कॉपी के लिए तैयार",
+  transferDefinition: "टकराव: खाने अलग हैं; कॉपी नहीं होगा",
+  transferInvalid: "टकराव: उत्तर मान्य नहीं है; कॉपी नहीं होगा",
+  transferManual: "फिर से भरें: हस्ताक्षर, फ़ोटो और घोषणाएँ कॉपी नहीं होतीं",
+  transferRequired: "ज़रूरी उत्तर नहीं मिला",
+  transferOptional: "मिलता हुआ उत्तर नहीं मिला (वैकल्पिक)",
+  transferSwitch: "लागू करने पर नया फ़ॉर्म खुलेगा और मौजूदा फ़ॉर्म हट जाएगा। पुराने फ़ॉर्म पर काम जारी रखने के लिए इसे बंद करें।",
+  transferApply: "लागू करें और नया फ़ॉर्म देखें",
   otherForm:
     "यह कोड दूसरे फ़ॉर्म का है; यहाँ इस्तेमाल करने पर हर उत्तर जाँचें। क्या इसके उत्तर इस फ़ॉर्म में भरें?",
   customRestore:

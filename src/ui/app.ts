@@ -2,6 +2,7 @@ import type { Answer, BBox, FieldType, FormField } from "../form-model";
 import { clampBox } from "../form-model";
 import { encodeLayoutFile, FIELD_TEXT_LIMIT, layoutPageKey, MAX_LAYOUT_BYTES, parseLayoutFile } from "../form-model/layout-file";
 import { mapAnswers, toPromptedAnswers } from "../mapping";
+import { reviewTransfer } from "../mapping/transfer";
 import { messageFor } from "../validation";
 import { SAMPLE_IDS, type SampleTemplate } from "../ocr/detect";
 import {
@@ -216,11 +217,13 @@ async function loadTemplate(id: string): Promise<SampleTemplate> {
 async function openSample(id: string) {
   await chooseSample(await loadTemplate(id));
 }
-async function chooseSample(template: SampleTemplate) {
+function chooseSample(template: SampleTemplate, answers?: Answer[]) {
+  const nextAnswers = answers ?? [];
   stopVoice();
   llmController?.abort();
   s.form = structuredClone(template);
-  s.answers = [];
+  s.answers = nextAnswers;
+  seq = Math.max(0, ...nextAnswers.map((a) => a.seq));
   signatures.clear();
   s.current = 0;
   imageUrl = `../samples/${template.id}.png`;
@@ -230,8 +233,56 @@ async function chooseSample(template: SampleTemplate) {
   qrUrl = undefined;
   passphrase = "";
   recalculate();
-  s.saved = true;
-  go("check");
+  s.saved = nextAnswers.length === 0;
+  go(answers === undefined ? "check" : "review");
+}
+function transferDialog() {
+  if (!s.form || !s.result) return;
+  const source = s.form, sourceVersion = revision;
+  const result = s.result;
+  modal(text("transferTitle"), (dialog, body) => {
+    const options = SAMPLE_IDS.flatMap((id, i) =>
+      id === source.id ? [] : [{ value: id, label: text(sampleNames[i]!) }],
+    );
+    const target = selectInput(text("transferTarget"), options, options[0]!.value);
+    const report = el("div");
+    report.setAttribute("aria-live", "polite");
+    const preview = button(text("transferPreview"), async () => {
+      const selected = target.input.value;
+      preview.disabled = true;
+      report.replaceChildren(el("p", text("reading")));
+      try {
+        const template = await loadTemplate(selected);
+        if (!dialog.open || selected !== target.input.value) return;
+        const rows = reviewTransfer(source, result, template, context());
+        const list = el("ul", "", "transfer-rows");
+        for (const row of rows) {
+          const title = s.lang === "hi" ? template.labelsHi[row.field.id] ?? row.field.label : row.field.label;
+          const status = row.state === "ready" ? text("transferReady")
+            : row.state === "conflict" ? text(row.reason === "definition" ? "transferDefinition" : "transferInvalid")
+            : row.state === "manual" ? text("transferManual")
+            : text(row.field.required ? "transferRequired" : "transferOptional");
+          const item = el("li");
+          item.append(el("strong", title), el("p", status));
+          if (row.state === "ready") item.append(el("p", row.answer.text));
+          list.append(item);
+        }
+        const answers = rows.flatMap((row) => row.state === "ready" ? [row.answer] : []);
+        const apply = button(text("transferApply"), () => {
+          if (revision !== sourceVersion || selected !== target.input.value) return;
+          dialog.close();
+          chooseSample(template, answers);
+        }, "primary");
+        report.replaceChildren(list, el("p", text("transferSwitch"), "small"), apply);
+      } catch {
+        report.replaceChildren(el("p", text("sampleUnavailable")));
+      } finally {
+        preview.disabled = false;
+      }
+    }, "secondary");
+    target.input.addEventListener("change", () => report.replaceChildren());
+    body.append(el("p", text("transferHint")), target.wrap, preview, report);
+  });
 }
 function startManual() {
   s.form = {
@@ -1277,7 +1328,10 @@ function reviewView(panel: HTMLElement) {
     );
     list.append(row);
   }
-  panel.append(button(text("proceed"), () => go("save"), "primary"));
+  panel.append(
+    button(text("proceed"), () => go("save"), "primary"),
+    button(text("transferTitle"), transferDialog, "secondary"),
+  );
   llmPanel(panel);
 }
 function llmPanel(panel: HTMLElement) {

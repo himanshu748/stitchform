@@ -921,6 +921,19 @@ dialog button {
 dialog p {
   font-size: 0.92rem;
 }
+.transfer-rows {
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.transfer-rows li {
+  border-top: 1px solid var(--border);
+  padding: 0.45rem 0;
+}
+.transfer-rows p {
+  margin: 0.2rem 0 0;
+}
 html.large-text {
   font-size: 125%;
 }
