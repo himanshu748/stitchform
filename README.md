@@ -123,11 +123,13 @@ Vite builds a static landing page at `/` and the client-side editor at `/app/`. 
 
 `src/form-model` is the shared boundary. `mapping` and `validation` are pure logic; `capture` and `ocr` produce editable fields; `pdf` draws the output; `stitch-code` encrypts only text answers; `llm` is the only provider boundary. UI state stays in memory. There is no application server or database.
 
-## Built with Kiro
+## How Kiro was used
 
 `/.kiro` is committed intentionally: twelve EARS specs with designs/tasks, four steering files, test-on-save/doc-sync/commit-guard hooks, a read-only `form-qa` custom agent and Context7 configuration. [KIRO_USAGE.md](KIRO_USAGE.md) records observed execution separately from configuration and manual replay. Earlier Kiro work includes a real hook/MCP smoke run and properties P1-P5; this continuation uses Codex after Kiro reported its monthly usage limit. Configured hooks did not automatically execute on Codex edits.
 
 Kiro IDE-only steering generation and Correctness tooling, the custom-agent review, and unobserved hook triggers remain checklist items. A read-only `form-qa` attempt with Kiro CLI 3.4.0 on 17 November fired SessionStart, then failed at the monthly request limit before a review ran. See [GitHub Actions](https://github.com/himanshu748/stitchform/actions) for CI and Pages build results.
+
+The [spec-driven versus vibe-coding notes](KIRO_USAGE.md#spec-driven-development-vs-vibe-coding) distinguish the observed validation work from a strict comparison, which was not run.
 
 See [DEVPOST_STORY.md](DEVPOST_STORY.md), [VIDEO_SHOTLIST.md](VIDEO_SHOTLIST.md), [BLOG_DRAFT.md](BLOG_DRAFT.md), [SOCIAL_POST.md](SOCIAL_POST.md) and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for local submission materials. The [submitted Devpost entry](https://devpost.com/software/stitchform) links the public demo and video. The blog and social materials are unpublished drafts.
 

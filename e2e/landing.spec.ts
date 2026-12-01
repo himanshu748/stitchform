@@ -15,6 +15,7 @@ test("the landing page opens a scholarship sample and leads to a PDF", async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 
   const sample = page.getByRole("link", { name: "Try the scholarship sample" }).first();
+  await expect(page.getByText(/fictional sample starts with editable fields/)).toBeVisible();
   await sample.focus();
   await expect(sample).toBeFocused();
   await sample.press("Enter");
