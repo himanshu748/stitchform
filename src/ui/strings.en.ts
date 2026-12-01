@@ -1,4 +1,16 @@
 export const en = {
+  transferTitle: "Transfer to another form",
+  transferTarget: "Destination form",
+  transferHint: "Review matching answers before switching to a different sample. Nothing leaves this browser.",
+  transferPreview: "Preview transfer",
+  transferReady: "Ready to copy",
+  transferDefinition: "Conflict — field definitions differ; not copied",
+  transferInvalid: "Conflict — answer does not validate; not copied",
+  transferManual: "Enter again — signatures, photos and declarations are not copied",
+  transferRequired: "Missing required answer",
+  transferOptional: "No matching answer (optional)",
+  transferSwitch: "Applying opens the destination and replaces the current workspace. Close to keep editing the source.",
+  transferApply: "Apply and review destination",
   otherForm:
     "This code belongs to another form; check every answer if you use it here. Apply the saved answers to this form?",
   customRestore:
