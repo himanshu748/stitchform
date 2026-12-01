@@ -68,7 +68,11 @@ Two opt-in paths can send data off the device:
 
 Other requests load same-origin app assets, fonts, samples, wordlists and OCR files. OCR resources load only when requested. This is a static app, not an installable offline PWA; cold-start offline use is not claimed. Browser crashes, reloads and closing the tab can lose unsaved work.
 
-Stitch codes contain form IDs and text answers, not custom layouts. Built-in samples can reopen directly. For another form, reopen the matching image/layout before refilling; arbitrary custom-layout recovery across reloads is not implemented. Edits to a built-in sample layout are also not carried in its code; after reload it opens the original sample template. Unknown form codes require reopening a layout or explicit confirmation before applying their field IDs.
+Stitch codes contain form IDs and text answers, not custom layouts. To reuse corrected fields, choose **Download field layout** in **Check detected fields**. Later, reopen the same sample or image (or a blank page of the same size), choose **Open field layout**, and confirm. Photo layouts require the same decoded page image; a new photo or a browser that encodes the image differently may not match. If you also saved a stitch code, open the layout first, then unlock the code to bring back text answers. In a new session without a saved layout, built-in sample codes use the original template.
+
+Layout files are local, unencrypted JSON containing field IDs, labels, options, and geometry. They do not contain answers, the page image, or signatures. Check that labels and options contain nothing sensitive before sharing a layout; use a separately encrypted stitch code for text answers.
+
+Layouts are not available for photos taken inside Stitchform. Take a photo with your device's camera app, save it, and upload that image instead if you want to reuse the layout later.
 
 ## Verification and measured evidence
 

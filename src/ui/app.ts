@@ -1,4 +1,6 @@
 import type { Answer, BBox, FieldType, FormField } from "../form-model";
+import { clampBox } from "../form-model";
+import { encodeLayoutFile, FIELD_TEXT_LIMIT, layoutPageKey, MAX_LAYOUT_BYTES, parseLayoutFile } from "../form-model/layout-file";
 import { mapAnswers, toPromptedAnswers } from "../mapping";
 import { messageFor } from "../validation";
 import { SAMPLE_IDS, type SampleTemplate } from "../ocr/detect";
@@ -43,6 +45,7 @@ const s = initialState(),
 const templates = new Map<string, SampleTemplate>();
 let imageUrl: string | undefined,
   backgroundBytes: Uint8Array | undefined;
+let cameraPage = false;
 let seq = 0,
   revision = 0,
   voice: { stop: () => void; mode: "cloud" | "on-device" } | undefined,
@@ -151,7 +154,7 @@ function fieldInput(title: string, value = "", type = "text") {
   wrap.append(el("span", title));
   const input = el("input");
   input.type = type;
-  input.maxLength = 4000;
+  input.maxLength = FIELD_TEXT_LIMIT;
   input.setAttribute("aria-label", title);
   input.value = value;
   wrap.append(input);
@@ -222,6 +225,7 @@ async function chooseSample(template: SampleTemplate) {
   s.current = 0;
   imageUrl = `../samples/${template.id}.png`;
   backgroundBytes = undefined;
+  cameraPage = false;
   encrypted = undefined;
   qrUrl = undefined;
   passphrase = "";
@@ -241,6 +245,7 @@ function startManual() {
   signatures.clear();
   imageUrl = undefined;
   backgroundBytes = undefined;
+  cameraPage = false;
   s.current = 0;
   recalculate();
   go("check");
@@ -258,6 +263,7 @@ function reset() {
   s.step = "choose";
   imageUrl = undefined;
   backgroundBytes = undefined;
+  cameraPage = false;
   encrypted = undefined;
   qrUrl = undefined;
   passphrase = "";
@@ -613,13 +619,13 @@ function patchwork() {
       const box = { ...f.bbox };
       if (e.shiftKey) {
         const size = axis === "x" ? "w" : "h";
-        box[size] = Math.max(0.015, Math.min(1 - box[axis], box[size] + delta));
+        box[size] += delta;
       } else
         box[axis] = Math.max(
           0,
           Math.min(1 - box[axis === "x" ? "w" : "h"], box[axis] + delta),
         );
-      f.bbox = box;
+      f.bbox = clampBox(box, f.bbox);
       recalculate();
       render();
       document.querySelector<HTMLElement>(`[data-field-id="${f.id}"]`)?.focus();
@@ -661,6 +667,69 @@ function patchwork() {
     paper.append(b);
   }
   return paper;
+}
+function layoutControls() {
+  const section = el("section", "", "layout-controls");
+  if (cameraPage) {
+    section.append(el("p", text("layoutCamera"), "small"));
+    return section;
+  }
+  const copy = el("p", text("layoutHint"), "small");
+  copy.id = "layout-file-hint";
+  const upload = el("input");
+  upload.type = "file";
+  upload.accept = ".json,application/json";
+  upload.hidden = true;
+  upload.setAttribute("aria-label", text("layoutOpen"));
+  const open = button(text("layoutOpen"), () => upload.click(), "secondary");
+  open.setAttribute("aria-describedby", copy.id);
+  section.append(copy, open, upload);
+
+  upload.onchange = () => {
+    const file = upload.files?.[0], form = s.form;
+    upload.value = "";
+    if (!file || !form) return;
+    const before = revision;
+    const active = () => upload.isConnected && s.form === form && revision === before;
+    void (async () => {
+      if (file.size > MAX_LAYOUT_BYTES) return say(text("layoutInvalid"));
+      const [key, raw] = await Promise.all([layoutPageKey(form, backgroundBytes), file.text()]);
+      if (!active()) return;
+      const layout = parseLayoutFile(raw, key, form);
+      if (!layout.ok) return say(text(layout.reason === "different" ? "layoutDifferent" : "layoutInvalid"));
+      if (!confirm(text(s.answers.length || signatures.size ? "layoutReplaceAnswers" : "layoutReplace"))) return;
+      llmController?.abort();
+      stopVoice();
+      form.id = layout.formId;
+      form.fields = layout.fields;
+      s.answers = [];
+      signatures.clear();
+      s.current = 0;
+      recalculate();
+      go("check");
+      say(text("layoutLoaded"));
+    })().catch(() => {
+      if (active()) say(text("layoutInvalid"));
+    });
+  };
+
+  if (s.form?.fields.length) section.append(
+    button(text("layoutSave"), () => {
+      const form = s.form;
+      if (!form) return;
+      const before = revision;
+      const active = () => section.isConnected && s.form === form && revision === before;
+      void layoutPageKey(form, backgroundBytes).then((key) => {
+        if (!active()) return;
+        const bytes = encodeLayoutFile(form, key);
+        if (!bytes) return say(text("layoutInvalid"));
+        download(bytes, "stitchform-layout.json", "application/json");
+      }).catch(() => {
+        if (active()) say(text("layoutInvalid"));
+      });
+    }, "secondary"),
+  );
+  return section;
 }
 function checkView(panel: HTMLElement) {
   const hasFields = Boolean(s.form?.fields.length);
@@ -729,10 +798,7 @@ function checkView(panel: HTMLElement) {
       n.input.onchange = () => {
         const value = Number(n.input.value) / 100;
         if (!Number.isFinite(value)) return;
-        const next = { ...f.bbox, [key]: Math.max(0.001, Math.min(1, value)) };
-        if (next.x + next.w > 1) next.w = 1 - next.x;
-        if (next.y + next.h > 1) next.h = 1 - next.y;
-        f.bbox = next;
+        f.bbox = clampBox({ ...f.bbox, [key]: Math.max(0.001, Math.min(1, value)) }, f.bbox);
         recalculate();
         render();
       };
@@ -790,6 +856,7 @@ function checkView(panel: HTMLElement) {
       "primary",
     ),
   );
+  panel.append(layoutControls());
 }
 function record(
   value: string,
@@ -1785,7 +1852,7 @@ function cameraDialog(scan: boolean, onScan?: (bytes: Uint8Array) => void) {
             }
           } else {
             dialog.close();
-            void processCanvas(canvas);
+            void processCanvas(canvas, "camera");
           }
         },
         "primary",
@@ -1797,12 +1864,12 @@ function cameraDialog(scan: boolean, onScan?: (bytes: Uint8Array) => void) {
 async function importImage(file: File) {
   try {
     const canvas = await readImageFile(file);
-    await processCanvas(canvas);
+    await processCanvas(canvas, "upload");
   } catch (error) {
     say((error as Error).message);
   }
 }
-async function processCanvas(canvas: HTMLCanvasElement) {
+async function processCanvas(canvas: HTMLCanvasElement, origin: "camera" | "upload") {
   if (processing) return;
   processing = true;
   const controller = new AbortController();
@@ -1857,6 +1924,7 @@ async function processCanvas(canvas: HTMLCanvasElement) {
     s.current = 0;
     imageUrl = capturedImage;
     backgroundBytes = capturedBytes;
+    cameraPage = origin === "camera";
     recalculate();
     go("check");
     if (!s.form.fields.length) say(text("noFields"));
@@ -1866,6 +1934,7 @@ async function processCanvas(canvas: HTMLCanvasElement) {
       startManual();
       imageUrl = capturedImage;
       backgroundBytes = capturedBytes;
+      cameraPage = origin === "camera";
       render();
       say(text("noFields"));
     }
