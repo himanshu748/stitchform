@@ -39,6 +39,33 @@ test("the landing page opens a scholarship sample and leads to a PDF", async ({ 
   expect(pdf.getTitle()).toContain("SAMPLE / DEMO DATA");
 });
 
+test("a corrected layout opens on the same sample without carrying answers", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Try the scholarship sample" }).first().click();
+  await page.getByLabel("Field label", { exact: true }).fill("Applicant name (corrected)");
+  await page.getByRole("button", { name: "Continue to answers" }).click();
+  await page.getByLabel("Applicant name (corrected)", { exact: true }).fill("Private Fictional Answer");
+  await page.getByRole("button", { name: "Save answer and next" }).click();
+  await page.getByRole("navigation", { name: "Form steps" }).getByRole("button", { name: /^02 / }).click();
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download field layout" }).click();
+  const file = await pending;
+  expect(file.suggestedFilename()).toBe("stitchform-layout.json");
+  const bytes = await readFile((await file.path())!);
+  expect(bytes.toString("utf8")).toContain("Applicant name (corrected)");
+  expect(bytes.toString("utf8")).not.toContain("Private Fictional Answer");
+  await page.goto("/");
+  await page.getByRole("link", { name: "Try the scholarship sample" }).first().click();
+  await expect(page.getByLabel("Field label", { exact: true })).toHaveValue("Full name");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByLabel("Open field layout", { exact: true }).setInputFiles({
+    name: "layout.json", mimeType: "application/json", buffer: bytes,
+  });
+  await expect(page.getByLabel("Field label", { exact: true })).toHaveValue("Applicant name (corrected)");
+  await page.getByRole("button", { name: "Continue to answers" }).click();
+  await expect(page.getByLabel("Applicant name (corrected)", { exact: true })).toHaveValue("");
+});
+
 test("a sample load failure leaves the form picker available", async ({ page }) => {
   await page.route("**/sample-moonfield-scholarship.template.json", (route) =>
     route.fulfill({ status: 503 }),

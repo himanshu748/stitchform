@@ -1,4 +1,5 @@
 import type { Answer, BBox, FieldType, FormField } from "../form-model";
+import { encodeLayoutFile, layoutPageKey, MAX_LAYOUT_BYTES, parseLayoutFile } from "../form-model/layout-file";
 import { mapAnswers, toPromptedAnswers } from "../mapping";
 import { messageFor } from "../validation";
 import { SAMPLE_IDS, type SampleTemplate } from "../ocr/detect";
@@ -662,6 +663,65 @@ function patchwork() {
   }
   return paper;
 }
+function layoutControls() {
+  const section = el("section", "", "layout-controls");
+  const copy = el("p", text("layoutHint"), "small");
+  copy.id = "layout-file-hint";
+  const upload = el("input");
+  upload.type = "file";
+  upload.accept = ".json,application/json";
+  upload.hidden = true;
+  upload.setAttribute("aria-label", text("layoutOpen"));
+  const open = button(text("layoutOpen"), () => upload.click(), "secondary");
+  open.setAttribute("aria-describedby", copy.id);
+  section.append(copy, open, upload);
+
+  upload.onchange = () => {
+    const file = upload.files?.[0], form = s.form;
+    upload.value = "";
+    if (!file || !form) return;
+    const before = revision;
+    const active = () => upload.isConnected && s.form === form && revision === before;
+    void (async () => {
+      if (file.size > MAX_LAYOUT_BYTES) return say(text("layoutInvalid"));
+      const [key, raw] = await Promise.all([layoutPageKey(form, backgroundBytes), file.text()]);
+      if (!active()) return;
+      const layout = parseLayoutFile(raw, key, form);
+      if (!layout.ok) return say(text(layout.reason === "different" ? "layoutDifferent" : "layoutInvalid"));
+      if (!confirm(text(s.answers.length || signatures.size ? "layoutReplaceAnswers" : "layoutReplace"))) return;
+      llmController?.abort();
+      stopVoice();
+      form.id = layout.formId;
+      form.fields = layout.fields;
+      s.answers = [];
+      signatures.clear();
+      s.current = 0;
+      recalculate();
+      go("check");
+      say(text("layoutLoaded"));
+    })().catch(() => {
+      if (active()) say(text("layoutInvalid"));
+    });
+  };
+
+  if (s.form?.fields.length) section.append(
+    button(text("layoutSave"), () => {
+      const form = s.form;
+      if (!form) return;
+      const before = revision;
+      const active = () => section.isConnected && s.form === form && revision === before;
+      void layoutPageKey(form, backgroundBytes).then((key) => {
+        if (!active()) return;
+        const bytes = encodeLayoutFile(form, key);
+        if (!bytes) return say(text("layoutInvalid"));
+        download(bytes, "stitchform-layout.json", "application/json");
+      }).catch(() => {
+        if (active()) say(text("layoutInvalid"));
+      });
+    }, "secondary"),
+  );
+  return section;
+}
 function checkView(panel: HTMLElement) {
   const hasFields = Boolean(s.form?.fields.length);
   if (hasFields) {
@@ -790,6 +850,7 @@ function checkView(panel: HTMLElement) {
       "primary",
     ),
   );
+  panel.append(layoutControls());
 }
 function record(
   value: string,
