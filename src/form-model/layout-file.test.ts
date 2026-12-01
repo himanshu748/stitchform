@@ -44,3 +44,15 @@ it("round-trips labels and choices as long as the editor allows", async () => {
     ok: true, fields: source.fields,
   });
 });
+
+it("clips overflowing boxes when exporting without changing the source form", async () => {
+  const bbox = { x: 0.995, y: 0.995, w: 0.015, h: 0.02 };
+  const source = { ...form, fields: [{ ...form.fields[0]!, bbox: { ...bbox } }] };
+  const key = await layoutPageKey(source);
+  const encoded = encodeLayoutFile(source, key);
+  expect(encoded).toBeDefined();
+  expect(parseLayoutFile(new TextDecoder().decode(encoded), key, source)).toMatchObject({
+    ok: true, fields: [{ bbox: { x: bbox.x, y: bbox.y, w: 1 - bbox.x, h: 1 - bbox.y } }],
+  });
+  expect(source.fields[0]!.bbox).toEqual(bbox);
+});

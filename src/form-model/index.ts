@@ -16,4 +16,4 @@ export type {
   Severity,
 } from './types';
 export { validateFormModel } from './validate-model';
-export { addField, updateField } from './edit';
+export { addField, clampBox, updateField } from './edit';

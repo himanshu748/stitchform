@@ -92,6 +92,22 @@ test("an in-app camera photo explains why its layout cannot be reused", async ({
   await expect(page.getByText(/Upload a saved image to reuse a layout/)).toBeVisible();
 });
 
+test("shift-arrow resize stays inside the page at the far edge", async ({ page }) => {
+  await page.goto("/app/");
+  await page.getByRole("button", { name: "Start with a blank page" }).click();
+  await page.getByRole("button", { name: "Add a field" }).click();
+  const left = page.getByRole("spinbutton", { name: "Left" });
+  await left.fill("99.5");
+  await left.press("Tab");
+  const box = page.locator(".patch").first();
+  await box.press("Shift+ArrowRight");
+  await expect(page.getByRole("spinbutton", { name: "Width" })).toHaveValue("0.5");
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download field layout" }).click();
+  const json = JSON.parse(await readFile((await (await pending).path())!, "utf8"));
+  expect(json.fields[0].bbox.x + json.fields[0].bbox.w).toBeLessThanOrEqual(1);
+});
+
 test("a sample load failure leaves the form picker available", async ({ page }) => {
   await page.route("**/sample-moonfield-scholarship.template.json", (route) =>
     route.fulfill({ status: 503 }),

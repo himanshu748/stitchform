@@ -1,5 +1,16 @@
 import type { BBox, FormField, FormModel } from './types';
 
+export function clampBox(box: BBox): BBox {
+  const min = Number.EPSILON;
+  const x = Math.max(0, Math.min(1 - min, box.x));
+  const y = Math.max(0, Math.min(1 - min, box.y));
+  return {
+    x, y,
+    w: Math.min(1 - x, Math.max(min, box.w)),
+    h: Math.min(1 - y, Math.max(min, box.h)),
+  };
+}
+
 function nextFieldId(fields: readonly FormField[]): string {
   const taken = new Set(fields.map((f) => f.id));
   let n = fields.length + 1;

@@ -1,4 +1,5 @@
 import type { Answer, BBox, FieldType, FormField } from "../form-model";
+import { clampBox } from "../form-model";
 import { encodeLayoutFile, FIELD_TEXT_LIMIT, layoutPageKey, MAX_LAYOUT_BYTES, parseLayoutFile } from "../form-model/layout-file";
 import { mapAnswers, toPromptedAnswers } from "../mapping";
 import { messageFor } from "../validation";
@@ -618,13 +619,13 @@ function patchwork() {
       const box = { ...f.bbox };
       if (e.shiftKey) {
         const size = axis === "x" ? "w" : "h";
-        box[size] = Math.max(0.015, Math.min(1 - box[axis], box[size] + delta));
+        box[size] = Math.max(0.015, box[size] + delta);
       } else
         box[axis] = Math.max(
           0,
           Math.min(1 - box[axis === "x" ? "w" : "h"], box[axis] + delta),
         );
-      f.bbox = box;
+      f.bbox = clampBox(box);
       recalculate();
       render();
       document.querySelector<HTMLElement>(`[data-field-id="${f.id}"]`)?.focus();
@@ -797,10 +798,7 @@ function checkView(panel: HTMLElement) {
       n.input.onchange = () => {
         const value = Number(n.input.value) / 100;
         if (!Number.isFinite(value)) return;
-        const next = { ...f.bbox, [key]: Math.max(0.001, Math.min(1, value)) };
-        if (next.x + next.w > 1) next.w = 1 - next.x;
-        if (next.y + next.h > 1) next.h = 1 - next.y;
-        f.bbox = next;
+        f.bbox = clampBox({ ...f.bbox, [key]: Math.max(0.001, Math.min(1, value)) });
         recalculate();
         render();
       };

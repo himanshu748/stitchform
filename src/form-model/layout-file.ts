@@ -1,5 +1,6 @@
 import type { BBox, FieldType, FormField, FormModel } from "./types";
 import { validateFormModel } from "./validate-model";
+import { clampBox } from "./edit";
 
 export const MAX_LAYOUT_BYTES = 512_000;
 export const FIELD_TEXT_LIMIT = 4_000;
@@ -66,7 +67,10 @@ export function parseLayoutFile(raw: string, key: string, form: FormModel):
 }
 
 export function encodeLayoutFile(form: FormModel, key: string): Uint8Array<ArrayBuffer> | undefined {
-  const fields = form.fields.map(readField);
+  const fields = form.fields.map((field) =>
+    Object.values(field.bbox).every(Number.isFinite)
+      ? readField({ ...field, bbox: clampBox(field.bbox) })
+      : undefined);
   if (!fields.every((field): field is FormField => field !== undefined)) return;
   const data = JSON.stringify({ format: "stitchform-layout/1", pageKey: key, formId: form.id, fields }, null, 2);
   const bytes = new TextEncoder().encode(data);
