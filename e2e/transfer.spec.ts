@@ -1,5 +1,22 @@
 import { expect, test } from "@playwright/test";
 
+test("the judge site catches a seeded regression, then records a passing repair", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Try the transfer regression check" }).click();
+  const card = page.getByRole("region", { name: "Catch a wrong-field transfer" });
+  const repair = card.getByRole("button", { name: "Restore field and recheck" });
+  await expect(repair).toBeDisabled();
+  await card.getByRole("button", { name: "Run seeded regression" }).click();
+  await expect(card.getByRole("heading", { name: "FAIL · Seeded form" })).toBeVisible();
+  await expect(card.getByText(/Guardian full name.*conflict.*Copied value: none/)).toBeVisible();
+  await repair.click();
+  await expect(card.getByRole("heading", { name: "PASS · Repaired form" })).toBeVisible();
+  await expect(card.getByText(/Full name.*ready.*Copied value: Asha Willow/)).toBeVisible();
+  if (process.env.FEATURE_SCREENSHOTS) {
+    await card.screenshot({ path: `${process.env.FEATURE_SCREENSHOTS}/stitchform-transfer-regression.png` });
+  }
+});
+
 test("a transfer without copyable answers still opens destination review", async ({ page }) => {
   await page.goto("/app/?sample=sample-moonfield-scholarship");
   await page.getByRole("button", { name: "Continue to answers" }).click();

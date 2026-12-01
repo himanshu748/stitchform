@@ -31,6 +31,7 @@
           <div class="actions">
             <a class="action primary" href="./app/?sample=sample-moonfield-scholarship">Try the scholarship sample</a>
             <a class="action plain" href="./app/">Open your own form</a>
+            <a class="action plain" href="#transfer-check">Try the transfer regression check</a>
           </div>
           <p class="entry-note">The fictional sample starts with editable fields: correct them, type the answers, then download the filled PDF. No account needed.</p>
         </div>
@@ -85,6 +86,17 @@
         </ol>
       </section>
 
+      <section class="frame transfer-check" id="transfer-check" aria-labelledby="transfer-check-title">
+        <h2 id="transfer-check-title">Catch a wrong-field transfer</h2>
+        <p>A seeded edit renames the admission form’s “Full name” to “Guardian full name” but keeps the same field ID. Run the real transfer check, then restore the applicant field and run it again.</p>
+        <div class="actions">
+          <button type="button" class="action plain" id="run-transfer-check">Run seeded regression</button>
+          <button type="button" class="action primary" id="repair-transfer-check" disabled>Restore field and recheck</button>
+        </div>
+        <div id="transfer-check-result" role="status"></div>
+        <noscript>This check runs in your browser and requires JavaScript.</noscript>
+      </section>
+
       <section class="privacy" id="privacy" aria-labelledby="privacy-title">
         <div class="frame privacy-row">
           <h2 id="privacy-title">Your form stays in your browser by default.</h2>
@@ -108,5 +120,6 @@
       <p>Stitchform</p>
       <p>Built for Kiroween 2026</p>
     </footer>
+    <script type="module" src="/src/transfer-demo.ts"></script>
   </body>
 </html>
