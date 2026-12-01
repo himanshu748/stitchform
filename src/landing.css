@@ -252,6 +252,13 @@ figcaption {
 
 .workflow li p { margin-top: 0.48rem; max-width: 33ch; }
 
+.transfer-check { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.transfer-check p { margin-top: 0.65rem; max-width: 65ch; }
+.transfer-check .actions { margin-block: 1rem; }
+.transfer-check button { font: inherit; cursor: pointer; }
+.transfer-check button:disabled { opacity: 0.65; cursor: not-allowed; }
+.transfer-check article { border-left: 3px solid var(--line); padding-inline: 1rem; margin-top: 1rem; }
+
 .privacy { background: var(--navy); color: white; }
 .privacy p { color: #e3eaff; max-width: 46ch; }
 .privacy p + p { margin-top: 0.7rem; }
