@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
@@ -167,6 +168,31 @@ describe('payload helpers', () => {
     expect(extractFilePath({ tool_input: { path: 'src/c.ts' } }, [])).toBe('src/c.ts');
     expect(extractFilePath({}, [])).toBeNull();
     expect(toRepoRelative('/repo/src/a.ts', '/repo')).toBe('src/a.ts');
+  });
+});
+
+describe('test-on-save.mjs payload replay', () => {
+  const run = (file) => spawnSync(process.execPath, ['scripts/hooks/test-on-save.mjs', '{{filePath}}'], {
+    input: JSON.stringify({
+      session_id: 'fixture',
+      hook_event_name: 'PostFileSave',
+      cwd: process.cwd(),
+      file_path: join(process.cwd(), file),
+    }),
+    encoding: 'utf8',
+  });
+
+  it('runs the related suite from the absolute file path recorded by Kiro', () => {
+    const result = run('src/ui/state.ts');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('tests related to src/ui/state.ts passed');
+    expect(result.stdout).toMatch(/Tests\s+\d+ passed/);
+  });
+
+  it('does not report a passed suite when the saved source has no related tests', () => {
+    const result = run('src/ui/app.ts');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('no tests import src/ui/app.ts yet');
   });
 });
 

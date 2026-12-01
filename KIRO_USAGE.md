@@ -66,6 +66,8 @@ One `HTTP 429 ThrottlingException` (`USER_REQUEST_RATE_EXCEEDED`) from the Kiro 
 
 ### Manual checks of the guard
 
+The Vitest suite also replays the recorded CLI 3.3.0 `PostFileSave` payload shape through the actual `test-on-save.mjs` command. It checks both paths: `src/ui/state.ts` runs related tests; `src/ui/app.ts` reports that no Vitest files import it (the editor is covered by Playwright). This is automated payload replay, not a new Kiro session.
+
 Run with simulated payloads during M1:
 
 - `{"tool_name":"shell","tool_input":{"command":"git push"}}` exits 2.

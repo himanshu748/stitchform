@@ -47,6 +47,8 @@ export const en = {
   sampleUnavailable:
     "The sample could not open. Try it again from Practice forms, or open your own image.",
   checkTitle: "Check detected fields",
+  emptyFieldsTitle: "Add the first field",
+  emptyFieldsHint: "Choose Add a field, then name and position its box on the page. Repeat for each answer space.",
   checkHint: "Select a box on the page to edit its label, type or position.",
   checkKeyboard:
     "Drag the outline or use arrow keys to move it. Shift + arrow resizes it.",
