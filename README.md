@@ -72,6 +72,8 @@ Stitch codes contain form IDs and text answers, not custom layouts. To reuse cor
 
 Layout files are local, unencrypted JSON containing field IDs, labels, options, and geometry. They do not contain answers, the page image, or signatures. Check that labels and options contain nothing sensitive before sharing a layout; use a separately encrypted stitch code for text answers.
 
+Layouts are not available for photos taken inside Stitchform. Take a photo with your device's camera app, save it, and upload that image instead if you want to reuse the layout later.
+
 ## Verification and measured evidence
 
 `npm test` includes checks for the required social-post prefix and blog hackathon disclosure. The drafts remain local and unpublished.

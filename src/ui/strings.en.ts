@@ -76,6 +76,7 @@ export const en = {
   h: "Height",
   boxHelp: "Box values are percentages of the page.",
   layoutHint: "Reuse corrected boxes on the same form. Layout files contain field labels and positions, not answers, images or signatures.",
+  layoutCamera: "Layouts are unavailable for in-app camera photos. Upload a saved image to reuse a layout.",
   layoutOpen: "Open field layout",
   layoutSave: "Download field layout",
   layoutInvalid: "This layout is invalid or too large. Check that the fields have valid labels and boxes.",

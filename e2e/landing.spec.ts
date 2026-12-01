@@ -66,6 +66,32 @@ test("a corrected layout opens on the same sample without carrying answers", asy
   await expect(page.getByLabel("Applicant name (corrected)", { exact: true })).toHaveValue("");
 });
 
+test("an in-app camera photo explains why its layout cannot be reused", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 320;
+      canvas.height = 240;
+      const context = canvas.getContext("2d")!;
+      context.fillRect(10, 20, 100, 60);
+      const stream = canvas.captureStream(10);
+      const timer = setInterval(() => {
+        if (!stream.active) clearInterval(timer);
+        else context.fillRect(10, 20, 100, 60);
+      }, 100);
+      return stream;
+    };
+  });
+  await page.route("**/*.template.json", (route) => route.abort());
+  await page.goto("/app/");
+  await page.getByRole("button", { name: "Take a photo" }).click();
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.videoWidth)).toBe(320);
+  await page.getByRole("button", { name: "Capture page" }).click();
+  await page.getByRole("button", { name: "Add a field" }).click();
+  await expect(page.getByRole("button", { name: "Download field layout" })).toHaveCount(0);
+  await expect(page.getByText(/Upload a saved image to reuse a layout/)).toBeVisible();
+});
+
 test("a sample load failure leaves the form picker available", async ({ page }) => {
   await page.route("**/sample-moonfield-scholarship.template.json", (route) =>
     route.fulfill({ status: 503 }),

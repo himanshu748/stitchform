@@ -44,6 +44,7 @@ const s = initialState(),
 const templates = new Map<string, SampleTemplate>();
 let imageUrl: string | undefined,
   backgroundBytes: Uint8Array | undefined;
+let cameraPage = false;
 let seq = 0,
   revision = 0,
   voice: { stop: () => void; mode: "cloud" | "on-device" } | undefined,
@@ -223,6 +224,7 @@ async function chooseSample(template: SampleTemplate) {
   s.current = 0;
   imageUrl = `../samples/${template.id}.png`;
   backgroundBytes = undefined;
+  cameraPage = false;
   encrypted = undefined;
   qrUrl = undefined;
   passphrase = "";
@@ -242,6 +244,7 @@ function startManual() {
   signatures.clear();
   imageUrl = undefined;
   backgroundBytes = undefined;
+  cameraPage = false;
   s.current = 0;
   recalculate();
   go("check");
@@ -259,6 +262,7 @@ function reset() {
   s.step = "choose";
   imageUrl = undefined;
   backgroundBytes = undefined;
+  cameraPage = false;
   encrypted = undefined;
   qrUrl = undefined;
   passphrase = "";
@@ -665,6 +669,10 @@ function patchwork() {
 }
 function layoutControls() {
   const section = el("section", "", "layout-controls");
+  if (cameraPage) {
+    section.append(el("p", text("layoutCamera"), "small"));
+    return section;
+  }
   const copy = el("p", text("layoutHint"), "small");
   copy.id = "layout-file-hint";
   const upload = el("input");
@@ -1846,7 +1854,7 @@ function cameraDialog(scan: boolean, onScan?: (bytes: Uint8Array) => void) {
             }
           } else {
             dialog.close();
-            void processCanvas(canvas);
+            void processCanvas(canvas, "camera");
           }
         },
         "primary",
@@ -1858,12 +1866,12 @@ function cameraDialog(scan: boolean, onScan?: (bytes: Uint8Array) => void) {
 async function importImage(file: File) {
   try {
     const canvas = await readImageFile(file);
-    await processCanvas(canvas);
+    await processCanvas(canvas, "upload");
   } catch (error) {
     say((error as Error).message);
   }
 }
-async function processCanvas(canvas: HTMLCanvasElement) {
+async function processCanvas(canvas: HTMLCanvasElement, origin: "camera" | "upload") {
   if (processing) return;
   processing = true;
   const controller = new AbortController();
@@ -1918,6 +1926,7 @@ async function processCanvas(canvas: HTMLCanvasElement) {
     s.current = 0;
     imageUrl = capturedImage;
     backgroundBytes = capturedBytes;
+    cameraPage = origin === "camera";
     recalculate();
     go("check");
     if (!s.form.fields.length) say(text("noFields"));
@@ -1927,6 +1936,7 @@ async function processCanvas(canvas: HTMLCanvasElement) {
       startManual();
       imageUrl = capturedImage;
       backgroundBytes = capturedBytes;
+      cameraPage = origin === "camera";
       render();
       say(text("noFields"));
     }
