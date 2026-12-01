@@ -1,14 +1,17 @@
 import type { BBox, FormField, FormModel } from './types';
 
-export function clampBox(box: BBox): BBox {
-  const min = 0.015;
-  const x = Math.max(0, Math.min(1 - min, box.x));
-  const y = Math.max(0, Math.min(1 - min, box.y));
-  return {
-    x, y,
-    w: Math.min(1 - x, Math.max(min, box.w)),
-    h: Math.min(1 - y, Math.max(min, box.h)),
-  };
+function clampAxis(origin: number, size: number, priorSize: number): [number, number] {
+  const floor = priorSize > 0 ? Math.min(priorSize, 0.015) : 0.015;
+  if (origin >= 0 && origin < 1 && size >= floor && origin + size <= 1) return [origin, size];
+  const end = 1 - Math.max(floor, Number.EPSILON);
+  const start = Math.max(0, Math.min(end, origin));
+  return [start, Math.min(1 - start, Math.max(floor, size))];
+}
+
+export function clampBox(box: BBox, prior: BBox = box): BBox {
+  const [x, w] = clampAxis(box.x, box.w, prior.w);
+  const [y, h] = clampAxis(box.y, box.h, prior.h);
+  return { x, y, w, h };
 }
 
 function nextFieldId(fields: readonly FormField[]): string {

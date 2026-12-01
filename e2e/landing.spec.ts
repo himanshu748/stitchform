@@ -130,6 +130,41 @@ test("a field placed at 100 percent keeps a visible size after export and reopen
   await expect(page.getByRole("spinbutton", { name: "Height" })).toHaveValue("1.5");
 });
 
+test("moving a tiny field keeps its original size through a layout round trip", async ({ page }) => {
+  const layout = {
+    format: "stitchform-layout/1",
+    pageKey: "blank:595.28x841.89",
+    formId: "manual-tiny",
+    fields: [{
+      id: "tiny", label: "Tiny mark", type: "text", required: false, page: 0,
+      bbox: { x: 0.1, y: 0.1, w: 0.007, h: 0.006 },
+    }],
+  };
+  const openBlank = async () => {
+    await page.goto("/app/");
+    await page.getByRole("button", { name: "Start with a blank page" }).click();
+    page.once("dialog", (dialog) => dialog.accept());
+  };
+  await openBlank();
+  await page.getByLabel("Open field layout", { exact: true }).setInputFiles({
+    name: "layout.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(layout)),
+  });
+  const left = page.getByRole("spinbutton", { name: "Left" });
+  await left.fill("25");
+  await left.press("Tab");
+  await expect(page.getByRole("spinbutton", { name: "Width" })).toHaveValue("0.7");
+  await expect(page.getByRole("spinbutton", { name: "Height" })).toHaveValue("0.6");
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download field layout" }).click();
+  const file = (await (await pending).path())!;
+  const exported = JSON.parse(await readFile(file, "utf8"));
+  expect(exported.fields[0].bbox).toEqual({ ...layout.fields[0]!.bbox, x: 0.25 });
+  await openBlank();
+  await page.getByLabel("Open field layout", { exact: true }).setInputFiles(file);
+  await expect(page.getByRole("spinbutton", { name: "Width" })).toHaveValue("0.7");
+  await expect(page.getByRole("spinbutton", { name: "Height" })).toHaveValue("0.6");
+});
+
 test("a sample load failure leaves the form picker available", async ({ page }) => {
   await page.route("**/sample-moonfield-scholarship.template.json", (route) =>
     route.fulfill({ status: 503 }),

@@ -625,7 +625,7 @@ function patchwork() {
           0,
           Math.min(1 - box[axis === "x" ? "w" : "h"], box[axis] + delta),
         );
-      f.bbox = clampBox(box);
+      f.bbox = clampBox(box, f.bbox);
       recalculate();
       render();
       document.querySelector<HTMLElement>(`[data-field-id="${f.id}"]`)?.focus();
@@ -798,7 +798,7 @@ function checkView(panel: HTMLElement) {
       n.input.onchange = () => {
         const value = Number(n.input.value) / 100;
         if (!Number.isFinite(value)) return;
-        f.bbox = clampBox({ ...f.bbox, [key]: Math.max(0.001, Math.min(1, value)) });
+        f.bbox = clampBox({ ...f.bbox, [key]: Math.max(0.001, Math.min(1, value)) }, f.bbox);
         recalculate();
         render();
       };
