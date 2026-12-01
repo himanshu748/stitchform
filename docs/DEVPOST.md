@@ -6,7 +6,7 @@ Stitchform helps someone turn a paper form into a printable PDF. On-device OCR l
 
 ## Try the demo
 
-1. Choose **Try the scholarship sample** on the landing page, or upload the [bundled fictional sample image](../public/samples/sample-moonfield-scholarship.png) to run the browser OCR path.
+1. [Open the scholarship sample](https://himanshu748.github.io/stitchform/app/?sample=sample-moonfield-scholarship) to start with prepared fields. To test OCR instead, choose **Upload an image** and select the [bundled fictional sample image](../public/samples/sample-moonfield-scholarship.png). Check detected fields against the image and correct or add boxes before continuing.
 2. Inspect the editable fields and continue to answers. Enter a fictional name and an impossible date such as `31/02/2004`. Correct it to `5 March 2004` and verify that the review shows `05/03/2004`.
 3. Continue to print and save, then choose **Make and download PDF**. Look for the fictional name and normalized date in the exported page.
 4. Make a stitch code using a demo-only passphrase. Download its QR, reload, open the QR and enter the passphrase. Confirm the two text answers returned. Signatures and images are excluded from the stitch code.
