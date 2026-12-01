@@ -46,7 +46,7 @@ it("round-trips labels and choices as long as the editor allows", async () => {
 });
 
 it("clips overflowing boxes when exporting without changing the source form", async () => {
-  const bbox = { x: 0.995, y: 0.995, w: 0.015, h: 0.02 };
+  const bbox = { x: 0.98, y: 0.98, w: 0.03, h: 0.03 };
   const source = { ...form, fields: [{ ...form.fields[0]!, bbox: { ...bbox } }] };
   const key = await layoutPageKey(source);
   const encoded = encodeLayoutFile(source, key);

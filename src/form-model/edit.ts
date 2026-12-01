@@ -1,7 +1,7 @@
 import type { BBox, FormField, FormModel } from './types';
 
 export function clampBox(box: BBox): BBox {
-  const min = Number.EPSILON;
+  const min = 0.015;
   const x = Math.max(0, Math.min(1 - min, box.x));
   const y = Math.max(0, Math.min(1 - min, box.y));
   return {

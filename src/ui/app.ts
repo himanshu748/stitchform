@@ -619,7 +619,7 @@ function patchwork() {
       const box = { ...f.bbox };
       if (e.shiftKey) {
         const size = axis === "x" ? "w" : "h";
-        box[size] = Math.max(0.015, box[size] + delta);
+        box[size] += delta;
       } else
         box[axis] = Math.max(
           0,

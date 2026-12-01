@@ -97,15 +97,37 @@ test("shift-arrow resize stays inside the page at the far edge", async ({ page }
   await page.getByRole("button", { name: "Start with a blank page" }).click();
   await page.getByRole("button", { name: "Add a field" }).click();
   const left = page.getByRole("spinbutton", { name: "Left" });
-  await left.fill("99.5");
+  await left.fill("98");
   await left.press("Tab");
   const box = page.locator(".patch").first();
   await box.press("Shift+ArrowRight");
-  await expect(page.getByRole("spinbutton", { name: "Width" })).toHaveValue("0.5");
+  await expect(page.getByRole("spinbutton", { name: "Width" })).toHaveValue("2");
   const pending = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download field layout" }).click();
   const json = JSON.parse(await readFile((await (await pending).path())!, "utf8"));
   expect(json.fields[0].bbox.x + json.fields[0].bbox.w).toBeLessThanOrEqual(1);
+});
+
+test("a field placed at 100 percent keeps a visible size after export and reopen", async ({ page }) => {
+  await page.goto("/app/");
+  await page.getByRole("button", { name: "Start with a blank page" }).click();
+  await page.getByRole("button", { name: "Add a field" }).click();
+  for (const name of ["Left", "Top"]) {
+    const input = page.getByRole("spinbutton", { name });
+    await input.fill("100");
+    await input.press("Tab");
+  }
+  await expect(page.getByRole("spinbutton", { name: "Width" })).toHaveValue("1.5");
+  await expect(page.getByRole("spinbutton", { name: "Height" })).toHaveValue("1.5");
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download field layout" }).click();
+  const file = await (await pending).path();
+  await page.goto("/app/");
+  await page.getByRole("button", { name: "Start with a blank page" }).click();
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByLabel("Open field layout", { exact: true }).setInputFiles(file!);
+  await expect(page.getByRole("spinbutton", { name: "Width" })).toHaveValue("1.5");
+  await expect(page.getByRole("spinbutton", { name: "Height" })).toHaveValue("1.5");
 });
 
 test("a sample load failure leaves the form picker available", async ({ page }) => {
