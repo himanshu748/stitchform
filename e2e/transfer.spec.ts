@@ -1,5 +1,19 @@
 import { expect, test } from "@playwright/test";
 
+test("a transfer without copyable answers still opens destination review", async ({ page }) => {
+  await page.goto("/app/?sample=sample-moonfield-scholarship");
+  await page.getByRole("button", { name: "Continue to answers" }).click();
+  await page.getByRole("button", { name: "Review answers" }).click();
+  await page.getByRole("button", { name: "Transfer to another form" }).click();
+  const dialog = page.getByRole("dialog", { name: "Transfer to another form" });
+  await dialog.getByLabel("Destination form").selectOption("sample-lantern-hill-admission");
+  await dialog.getByRole("button", { name: "Preview transfer" }).click();
+  await expect(dialog.getByText("Missing required answer").first()).toBeVisible();
+  await expect(dialog.getByText("Ready to copy")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Apply and review destination" }).click();
+  await expect(page.locator(".review-row").filter({ hasText: "Guardian name" })).toBeVisible();
+});
+
 for (const width of [1280, 390]) {
   test(`scholarship answers transfer safely to admission at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });

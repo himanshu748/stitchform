@@ -217,12 +217,13 @@ async function loadTemplate(id: string): Promise<SampleTemplate> {
 async function openSample(id: string) {
   await chooseSample(await loadTemplate(id));
 }
-function chooseSample(template: SampleTemplate, answers: Answer[] = []) {
+function chooseSample(template: SampleTemplate, answers?: Answer[]) {
+  const nextAnswers = answers ?? [];
   stopVoice();
   llmController?.abort();
   s.form = structuredClone(template);
-  s.answers = answers;
-  seq = Math.max(0, ...answers.map((a) => a.seq));
+  s.answers = nextAnswers;
+  seq = Math.max(0, ...nextAnswers.map((a) => a.seq));
   signatures.clear();
   s.current = 0;
   imageUrl = `../samples/${template.id}.png`;
@@ -232,8 +233,8 @@ function chooseSample(template: SampleTemplate, answers: Answer[] = []) {
   qrUrl = undefined;
   passphrase = "";
   recalculate();
-  s.saved = answers.length === 0;
-  go(answers.length ? "review" : "check");
+  s.saved = nextAnswers.length === 0;
+  go(answers === undefined ? "check" : "review");
 }
 function transferDialog() {
   if (!s.form || !s.result) return;
