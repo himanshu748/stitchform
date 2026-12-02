@@ -4,6 +4,8 @@ DRAFT. This post is being written as part of the Kiroween 2026 hackathon. It has
 
 A form can be awkward even when someone knows every answer. The document determines the order, the language and the expected date format. Stitchform explores whether a person can answer one question at a time, check the result and print a filled copy without creating an account.
 
+[Try Stitchform](https://himanshu748.github.io/stitchform/) · [Read the source](https://github.com/himanshu748/stitchform) · [Watch the walkthrough](https://youtu.be/LgJKqV3cvzQ)
+
 The Frankenstein idea is literal in the data flow. A photograph becomes browser OCR. OCR becomes a set of editable field boxes. Typed or optional spoken answers pass through deterministic mapping and validation. pdf-lib draws the result onto the paper layout. Web Crypto encrypts text answers into a QR code for another visit.
 
 ## What Kiro contributed
@@ -15,6 +17,8 @@ The useful distinction is between a file and evidence. A recorded Kiro smoke run
 ## An invariant that found a real bug
 
 Property-based testing checked that a normalised answer should validate again. A long choice option exposed a mismatch: a short input could match a printed option longer than 200 characters, but validating the resulting full label rejected it. The fix accepts valid option labels at their actual length. This is more useful evidence than saying that tests made the app reliable in general.
+
+The [transfer regression demo](https://himanshu748.github.io/stitchform/#transfer-check) makes a separate invariant visible: the same field ID does not make two fields interchangeable. A seeded edit changes “Full name” to “Guardian full name” without changing the ID. The transfer copies nothing. Restoring the applicant’s field makes the same check pass and copies only the fictional answer.
 
 ## The privacy promise had to shape the product
 
@@ -28,4 +32,4 @@ A browser test completes the typed journey, downloads the PDF and restores the Q
 
 The next work needs real people and real devices: consent-based usability checks, actual microphone/camera validation, physical-photo measurements, remaining Kiro evidence and an approved release. No user adoption or measured social impact is claimed.
 
-TODO before publication: add the approved public repository and app URLs, choose real screenshots, and revise this draft in the owner's own voice. Do not publish it until explicitly approved.
+Before publication: replace the draft notice with “I wrote this as part of the Kiroween 2026 hackathon,” choose a screenshot, and revise the draft in the owner's voice. Do not publish it until explicitly approved.
