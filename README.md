@@ -10,6 +10,8 @@ The hosted sample opens without an account or API key.
 
 **Quick judge run:** [Open the fictional scholarship sample](https://himanshu748.github.io/stitchform/app/?sample=sample-moonfield-scholarship), enter a fictional name and `5 March 2004`, then review the normalized date `05/03/2004` and download the one-page sample PDF. This route starts with prepared fields; choose **Upload an image** to judge local OCR and manual correction separately. [Step-by-step route](docs/DEVPOST.md#try-the-demo).
 
+**Regression proof:** [Try the transfer regression check](https://himanshu748.github.io/stitchform/#transfer-check). Run the seeded regression to see the wrong-field transfer blocked, then restore the field and recheck to see the fictional answer copied.
+
 In a signed-out Chromium check of the hosted app at 390px and 1440px, a custom upload recognized all four labels on a separately drawn synthetic **Cedar Grove Workshop Registration** image (800 × 1050 pixels): full name, email address, phone number, and registration date. Both runs loaded the bundled OCR engine and English/Hindi language files from the app's origin, entered a fictional name and produced a one-page PDF. This case exercises the custom upload path. Review positions and labels on each new form.
 
 ![The Stitchform editor with a fictional college form beside the active date-of-birth field](output/playwright/workspace-answer.png)

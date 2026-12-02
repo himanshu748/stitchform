@@ -13,6 +13,11 @@ Stitchform helps someone turn a paper form into a printable PDF. On-device OCR l
 
 The tested path uses synthetic forms and typed answers. Voice input can use the browser's speech service after consent. Model assistance is optional and disabled by default. The Modal service file has been syntax-checked locally and has no verified hosted endpoint.
 
+## Catch a wrong-field transfer
+
+1. Open the [transfer regression check](https://himanshu748.github.io/stitchform/#transfer-check) and choose **Run seeded regression**. The destination reuses the applicant's field ID for **Guardian full name**. The check reports **FAIL · Seeded form**, and no answer is copied.
+2. Choose **Restore field and recheck**. With **Full name** restored, the same check reports **PASS · Repaired form** and copies the fictional answer **Asha Willow**.
+
 ## Main technology requirement
 
 Kiro CLI over ACP in T3 Code produced the initial plan and foundation. The committed [OCR requirements](../.kiro/specs/capture-ocr/requirements.md), [stitch-code design](../.kiro/specs/stitch-code/design.md) and [privacy steering](../.kiro/steering/form-privacy-and-i18n.md) show how specific requirements became staged implementation and review tasks.
