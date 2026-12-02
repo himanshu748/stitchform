@@ -4,7 +4,7 @@ Turn a paper form into a filled, printable PDF, one answer at a time. Stitchform
 
 Built for the [Kiroween 2026 hackathon](https://kiroween.devpost.com/) in the **Frankenstein** category. The browser demo is public. The sample journey uses fictional data.
 
-**[Try Stitchform](https://himanshu748.github.io/stitchform/)** · [Watch the 1:07 demo](https://youtu.be/LgJKqV3cvzQ) · [Judge instructions](docs/DEVPOST.md) · [Submitted Kiroween entry](https://devpost.com/software/stitchform)
+**[Try Stitchform](https://himanshu748.github.io/stitchform/)** · [Watch the 1:07 demo](https://youtu.be/LgJKqV3cvzQ) · [Judge instructions](docs/DEVPOST.md) · [Submitted Kiroween entry](https://devpost.com/software/stitchform) · [Kiroween build article](https://dev.to/himanshu_748/stitchform-stitching-a-paper-form-back-together-in-the-browser-16g2)
 
 The hosted sample opens without an account or API key.
 
@@ -78,7 +78,7 @@ Layouts are not available for photos taken inside Stitchform. Take a photo with 
 
 ## Verification and measured evidence
 
-`npm test` includes checks for the required social-post prefix and blog hackathon disclosure. The drafts remain local and unpublished.
+`npm test` includes checks for the required social-post prefix and the published article’s hackathon disclosure. The social post remains an unpublished draft.
 
 ```sh
 npm run typecheck
@@ -133,7 +133,7 @@ Kiro IDE-only steering generation and Correctness tooling, the custom-agent revi
 
 The [spec-driven versus vibe-coding notes](KIRO_USAGE.md#spec-driven-development-vs-vibe-coding) distinguish the observed validation work from a strict comparison, which was not run.
 
-See [DEVPOST_STORY.md](DEVPOST_STORY.md), [VIDEO_SHOTLIST.md](VIDEO_SHOTLIST.md), [BLOG_DRAFT.md](BLOG_DRAFT.md), [SOCIAL_POST.md](SOCIAL_POST.md) and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for local submission materials. The [submitted Devpost entry](https://devpost.com/software/stitchform) links the public demo and video. The blog and social materials are unpublished drafts.
+See [DEVPOST_STORY.md](DEVPOST_STORY.md), [VIDEO_SHOTLIST.md](VIDEO_SHOTLIST.md), [BLOG_POST.md](BLOG_POST.md), [SOCIAL_POST.md](SOCIAL_POST.md) and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for local submission materials. The [submitted Devpost entry](https://devpost.com/software/stitchform) links the public demo and video.
 
 MIT licence: [LICENSE](LICENSE).
 

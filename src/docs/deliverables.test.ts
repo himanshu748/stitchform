@@ -9,9 +9,9 @@ it("starts the social draft with the required hackathon tag", () => {
   expect(post.startsWith("#KiroweenHackathon26")).toBe(true);
 });
 
-it("discloses the hackathon in the blog draft", () => {
+it("discloses the hackathon in the published blog", () => {
   const blog = readFileSync(
-    new URL("../../BLOG_DRAFT.md", import.meta.url),
+    new URL("../../BLOG_POST.md", import.meta.url),
     "utf8",
   );
   expect(blog).toContain("Kiroween 2026 hackathon");

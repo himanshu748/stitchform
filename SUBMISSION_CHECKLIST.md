@@ -36,7 +36,7 @@ Deadline: **4 Dec 2026, 2:00 PM Pacific Time**, equivalent to **5 Dec 2026, 3:30
 
 - [ ] **Best Student Project (Frankenstein)**: owner confirms every team member currently attends a recognised academic institution. Supply for each: LinkedIn URL **TODO**, student email **TODO**, year/degree **TODO**, school **TODO**. Be ready to provide current-enrolment proof if requested.
 - [ ] **Social Blitz**: edit SOCIAL_POST.md with the owner's own favourite Kiro feature and how it changed their approach. Keep #KiroweenHackathon26 at the very beginning. Post during the submission period only after approval, then supply its URL.
-- [ ] **Bonus Blog**: review BLOG_DRAFT.md; retain the explicit Kiroween 2026 sentence. Publish on a third-party platform during the submission period only after approval, then supply its URL.
+- [x] **Bonus Blog**: [published on DEV](https://dev.to/himanshu_748/stitchform-stitching-a-paper-form-back-together-in-the-browser-16g2) with the explicit Kiroween 2026 disclosure; the Devpost bonus selection and article URL were saved.
 - [x] **Best Demo**: automatic consideration as described in the recorded rules; no separate bonus submission claimed.
 - [x] **Best Ghost of Kiroween Past**: not applicable; owner said they did not register for Kiroween 2025.
 - [x] **Best Startup**: not pursued; no founder/startup eligibility asserted.
