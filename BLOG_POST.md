@@ -1,6 +1,8 @@
 # Stitchform: stitching a paper form back together in the browser
 
-DRAFT. This post is being written as part of the Kiroween 2026 hackathon. It has not been published. The owner should edit the voice and personal opinions before publication.
+I wrote this as part of the Kiroween 2026 hackathon.
+
+[Published on DEV](https://dev.to/himanshu_748/stitchform-stitching-a-paper-form-back-together-in-the-browser-16g2).
 
 A form can be awkward even when someone knows every answer. The document determines the order, the language and the expected date format. Stitchform explores whether a person can answer one question at a time, check the result and print a filled copy without creating an account.
 
@@ -31,5 +33,3 @@ The stitch code stores encrypted text answers. It excludes images, signatures, c
 A browser test completes the typed journey, downloads the PDF and restores the QR after reload. Other checks cover Hindi text, a narrow viewport, reduced motion and real OCR of generated samples using same-origin assets. Synthetic crumpled images provide controlled experiments; they are not evidence of accuracy on physical damaged paper. Hindi PDF values are rendered as images and cannot be searched or selected.
 
 The next work needs real people and real devices: consent-based usability checks, actual microphone/camera validation, physical-photo measurements, remaining Kiro evidence and an approved release. No user adoption or measured social impact is claimed.
-
-Before publication: replace the draft notice with “I wrote this as part of the Kiroween 2026 hackathon,” choose a screenshot, and revise the draft in the owner's voice. Do not publish it until explicitly approved.
