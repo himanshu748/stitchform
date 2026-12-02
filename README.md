@@ -1,5 +1,9 @@
 # Stitchform
 
+A browser workbench for completing photo or PDF forms and exporting printable answers.
+[Try the public browser workflow](https://himanshu748.github.io/stitchform/).
+[Judge proof and limits](PROOF.md).
+
 Turn a paper form into a filled, printable PDF, one answer at a time. Stitchform is for people who find forms difficult and the helpers who fill them out with them.
 
 Built for the [Kiroween 2026 hackathon](https://kiroween.devpost.com/) in the **Frankenstein** category. The browser demo is public. The sample journey uses fictional data.
@@ -60,6 +64,8 @@ All sample documents and fictional example answers are marked **SAMPLE / DEMO DA
 - Optional Modal/Ollama suggestions behind one adapter. LLM help starts off; failed requests keep the rule-based result. Provider clients have fake-fetch tests. No live provider request has been made.
 
 ## Privacy and limits
+
+OCR suggestions are not guaranteed on real photographs. The [Marathi registration-form check](#tested-on-a-paper-form-photograph) found zero automated fields; use **Check detected fields** to draw and review missing boxes before filling or exporting.
 
 **Everything runs client-side by default.** Images and answers stay in this tab's memory. The app has no answer-storage backend, analytics or automatic answer persistence. Reloading clears the working form. Downloaded PDFs contain plaintext answers; protect them accordingly. Anyone with a stitch code and its passphrase can decrypt the answers. Losing the passphrase cannot be recovered.
 
