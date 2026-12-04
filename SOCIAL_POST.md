@@ -1,6 +1,6 @@
 #KiroweenHackathon26 I’m building Stitchform: a paper-form helper that connects browser OCR, English/Hindi answers, printable PDFs and encrypted QR refills. Typed input works without a model or account. All practice forms are fictional and labelled demo data.
 
-**Archived, unpublished draft — not Social Blitz evidence.** The [published build article](https://dev.to/himanshu_748/stitchform-stitching-a-paper-form-back-together-in-the-browser-16g2) is separate.
+**Archived, unpublished draft - not Social Blitz evidence.** The [published build article](https://dev.to/himanshu_748/stitchform-stitching-a-paper-form-back-together-in-the-browser-16g2) is separate.
 
 TODO FOR ME: My own favourite thing about Kiro, and specifically how it changed the way I approached this build: [write my real experience here].
 
