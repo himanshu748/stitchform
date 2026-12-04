@@ -1,6 +1,14 @@
 # Stitchform submission checklist
 
-Local preparation only. Nothing has been pushed, hosted, posted, recorded, uploaded or submitted. Rules reference: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read in the earlier in-app-browser session on 2026-11-15; the saved text was re-read for this checklist on 2026-11-17. Recheck the current page before submitting in case it has changed.
+## Final public status
+
+Checked December 4, 2026: Stitchform is publicly submitted to Kiroween 2026 in Frankenstein. The [Devpost entry](https://devpost.com/software/stitchform), [public repository](https://github.com/himanshu748/stitchform), [browser demo](https://himanshu748.github.io/stitchform/), [1:07 YouTube demo](https://youtu.be/LgJKqV3cvzQ), and [Kiroween build article](https://dev.to/himanshu_748/stitchform-stitching-a-paper-form-back-together-in-the-browser-16g2) are public. The repository is public, MIT-licensed, and keeps `.kiro` at its root.
+
+Remaining honesty limits are final form-qa execution in Kiro, IDE Correctness, real camera and microphone checks, physical-photo OCR, optional hosted providers, student-bonus details, and Social Blitz evidence. The preparation checklist below is historical; those unchecked depth items are not missing basic submission requirements.
+
+## Historical preparation record
+
+The sections below preserve the pre-submission checklist. Where they conflict with the final public status above, the final status is current. Rules reference: [Kiroween 2026 official rules](https://kiroween.devpost.com/rules), read in the earlier in-app-browser session on 2026-11-15; the saved text was re-read for this checklist on 2026-11-17. Recheck the current page before submitting in case it has changed.
 
 Deadline: **4 Dec 2026, 2:00 PM Pacific Time**, equivalent to **5 Dec 2026, 3:30 AM Asia/Kolkata**. Keep the test app free and accessible through **29 Jan 2027, 1:00 PM PT**, the recorded end of judging.
 
@@ -24,13 +32,13 @@ Deadline: **4 Dec 2026, 2:00 PM Pacific Time**, equivalent to **5 Dec 2026, 3:30
 ## Public deliverables requiring owner approval
 
 - [ ] Owner confirms age/residency and other eligibility requirements in current official rules; team has at most three eligible participants.
-- [ ] Create a public GitHub repository. Confirm the MIT licence appears in GitHub's About section.
-- [ ] Push the intended branch and verify public source/asset access. Local commits are not publication.
-- [ ] Deploy the static app to Vercel's permitted free plan after approval. Test from a clean browser with no account and LLM off, and replace README's URL placeholder.
-- [ ] Rerun public-host access, link and same-origin OCR checks. Keep access free/unrestricted until judging ends.
-- [ ] Record real functioning footage under 3:00 using VIDEO_SHOTLIST.md, verify its duration and rights, upload it publicly to YouTube, and add the URL.
-- [ ] Review DEVPOST_STORY.md and KIRO_USAGE.md, synchronise claims with the actual published build, and complete all form fields in English or provide translations.
-- [ ] Explicitly approve and perform the final Devpost submission before the deadline. Preparation is not submission.
+- [x] Public GitHub repository is live at [himanshu748/stitchform](https://github.com/himanshu748/stitchform), and GitHub reports the MIT license.
+- [x] Public source and assets are available on `main`; `.kiro` is visible at the repository root.
+- [x] Static app is public through [GitHub Pages](https://himanshu748.github.io/stitchform/) without an account or API key. Vercel is not required for the submitted judge path.
+- [x] Public host and referenced assets returned HTTP 200 in the December 4, 2026 signed-out check. Keep access free and unrestricted until judging ends.
+- [x] Public functioning footage is available as the [1:07 YouTube demo](https://youtu.be/LgJKqV3cvzQ), and the Devpost page embeds it.
+- [x] Public Devpost copy is live and synchronized to the published no-LLM judge path. Private form-field review cannot be independently verified from the public page.
+- [x] Final Devpost submission is public at [devpost.com/software/stitchform](https://devpost.com/software/stitchform).
 
 ## Bonuses
 

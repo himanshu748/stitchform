@@ -1,6 +1,6 @@
 # Stitchform
 
-Local submission copy for Kiroween 2026. Category: Frankenstein. Intended bonus: Best Student Project (Frankenstein), subject to the owner's eligibility details. Not submitted.
+Source copy for the public Kiroween 2026 submission. Category: Frankenstein. The [submitted Devpost entry](https://devpost.com/software/stitchform), [public browser demo](https://himanshu748.github.io/stitchform/), and [public 1:07 video](https://youtu.be/LgJKqV3cvzQ) are live. Best Student Project eligibility details are private submission-form data and are not verified here.
 
 ## Inspiration
 
@@ -40,4 +40,4 @@ The seam experiment was smaller: the first visual pass lacked a reduced-motion r
 
 ## What's next
 
-Test with consenting people who find forms difficult, measure real-photo field placement, verify actual microphone/camera behaviour, complete the remaining Kiro evidence, and validate any approved hosted provider. Publish only after the owner approves the repository and deployment. No adoption, accessibility certification or institutional endorsement is claimed.
+Test with consenting people who find forms difficult, measure real-photo field placement, verify actual microphone/camera behaviour, complete the remaining Kiro evidence, and validate any approved hosted provider. Repository publication, hosting, video upload and final submission are complete. No adoption, accessibility certification or institutional endorsement is claimed.
